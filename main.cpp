@@ -1,6 +1,7 @@
 #include "BoardGame_Framework.h"
 #include "Numerical_Tic-Tac-Toe.h"
 #include "MemoryBoard.h"
+#include "_5x5_Tic_Tac_Toe.h"
 #include <iostream>
 
 
@@ -21,6 +22,15 @@ void play_memory()
 
     bgf::GameEngine<char> game(board, players, ui);
 
+    game.run();
+}
+
+void play_5x5_tic_tac_toe() {
+    auto ui = std::make_shared<_5x5XOConsoleUI>();
+    auto board = std::make_shared<_5x5XOBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
 
@@ -49,6 +59,9 @@ int main() {
                 break;
             case 2:
                 play_memory();
+                break;
+            case 3:
+                play_5x5_tic_tac_toe();
                 break;
             default:
                 std::cout << "Invalid choice. Try again.\n";

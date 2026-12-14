@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 4.1)
-project(OOP_A3_Part1)
+project(XO-board-game-suite)
 
 set(CMAKE_CXX_STANDARD 20)
 
@@ -9,5 +9,7 @@ add_executable(OOP_a3_test main.cpp
         Numerical_Tic-Tac-Toe.cpp
         MemoryBoard.h
         MemoryBoard.cpp
+        _5x5_Tic_Tac_Toe.cpp
+        _5x5_Tic_Tac_Toe.h
 )
 
