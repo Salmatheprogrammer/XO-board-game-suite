@@ -3,7 +3,11 @@
 #include "MemoryBoard.h"
 #include "_5x5_Tic_Tac_Toe.h"
 #include "wordTic_Tac_toe.h"
+#include "SUS_Game.h"
 #include <iostream>
+#include <limits>
+#include <memory>
+using namespace std;
 
 void play_word_tic_tac_toe() {
     auto ui = std::make_shared<WordXOConsoleUI>();
@@ -42,6 +46,28 @@ void play_memory()
 
     game.run();
 }
+void play_sus() {
+    auto ui = make_shared<SUSConsoleUI>();
+    auto board = make_shared<SUS_Game>();
+    auto players = ui->setup_players();
+
+    board->set_player_symbols(
+        players[0]->get_symbol(),
+        players[1]->get_symbol()
+    );
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+
+    cout << "\nScore: "
+         << players[0]->get_name() << " (S) = "
+         << board->get_score('S')
+         << " | "
+         << players[1]->get_name() << " (U) = "
+         << board->get_score('U')
+         << "\n";
+}
+
 
 int main() {
     while (true) {
@@ -52,6 +78,7 @@ int main() {
             << "2. Memory Tic-Tac-Toe (3x3)\n"
             << "3. 5 x 5 Tic-Tac-Toe \n"
             << "4. Word Tic-Tac-Toe (3x3)\n"
+            <<"5. SUS \n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -77,6 +104,9 @@ int main() {
         case 4 :
             play_word_tic_tac_toe();
             break;
+        case 5 :
+                play_sus();
+                break;
         default:
             std::cout << "Invalid choice. Try again.\n";
             break;

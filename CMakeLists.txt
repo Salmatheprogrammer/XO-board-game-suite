@@ -13,5 +13,7 @@ add_executable(OOP_a3_test main.cpp
         _5x5_Tic_Tac_Toe.h
         wordTic_Tac_toe.cpp
         wordTic_Tac_toe.h
+        SUS_Game.cpp
+        SUS_Game.h
 )
 
