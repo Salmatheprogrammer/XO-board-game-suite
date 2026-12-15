@@ -4,6 +4,7 @@
 #include "_5x5_Tic_Tac_Toe.h"
 #include "wordTic_Tac_toe.h"
 #include "SUS_Game.h"
+#include "FourInARowBoard.h"
 #include <iostream>
 #include <limits>
 #include <memory>
@@ -67,7 +68,14 @@ void play_sus() {
          << board->get_score('U')
          << "\n";
 }
+void play_four_in_a_row() {
+    auto ui = std::make_shared<FourInARowConsoleUI>();
+    auto board = std::make_shared<FourInARowBoard>();
+    auto players = ui->setup_players();
 
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+};
 
 int main() {
     while (true) {
@@ -79,6 +87,7 @@ int main() {
             << "3. 5 x 5 Tic-Tac-Toe \n"
             << "4. Word Tic-Tac-Toe (3x3)\n"
             <<"5. SUS \n"
+            <<"6. Four-In-A Row\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -106,6 +115,9 @@ int main() {
             break;
         case 5 :
                 play_sus();
+                break;
+        case 6 :
+                play_four_in_a_row();
                 break;
         default:
             std::cout << "Invalid choice. Try again.\n";
