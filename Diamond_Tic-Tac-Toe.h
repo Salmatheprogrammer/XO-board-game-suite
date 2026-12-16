@@ -1,3 +1,4 @@
+
 #pragma once
 
 #include "BoardGame_Framework.h"
@@ -28,10 +29,10 @@ private:
 public:
     DiamondBoard();
 
-    mutable multimap<int, Direction> threesOfX[5][5];
-    mutable multimap<int, Direction> foursOfX[5][5];
-    mutable multimap<int, Direction> threesOfO[5][5];
-    mutable multimap<int, Direction> foursOfO[5][5];
+    mutable multimap<int, Direction> threesOfX[7][7];
+    mutable multimap<int, Direction> foursOfX[7][7];
+    mutable multimap<int, Direction> threesOfO[7][7];
+    mutable multimap<int, Direction> foursOfO[7][7];
 
     bool inside_diamond(int row, int col) const;
     bool update_board(const bgf::Move<char>& move) override;
