@@ -13,11 +13,17 @@ add_executable(OOP_a3_test main.cpp
         _5x5_Tic_Tac_Toe.h
         wordTic_Tac_toe.cpp
         wordTic_Tac_toe.h
+        Misere_Tic-Tac-Toe.h
+        Misere_Tic-Tac-Toe.cpp
         SUS_Game.cpp
         SUS_Game.h
         FourInARowBoard.cpp
         FourInARowBoard.h
-        infinity_Tic_Tac_Toe.h
         infinity_Tic_Tac_Toe.cpp
+        infinity_Tic_Tac_Toe.h
+        Pyramid_xo.cpp
+        Pyramid_xo.h
+        four_by_four.cpp
+        four_by_four.h
 )
 
