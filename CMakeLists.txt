@@ -17,6 +17,7 @@ add_executable(OOP_a3_test main.cpp
         SUS_Game.h
         FourInARowBoard.cpp
         FourInARowBoard.h
-
+        infinity_Tic_Tac_Toe.h
+        infinity_Tic_Tac_Toe.cpp
 )
 

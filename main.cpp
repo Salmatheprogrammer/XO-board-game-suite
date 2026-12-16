@@ -5,10 +5,20 @@
 #include "wordTic_Tac_toe.h"
 #include "SUS_Game.h"
 #include "FourInARowBoard.h"
+#include "infinity_Tic_Tac_Toe.h"
 #include <iostream>
 #include <limits>
 #include <memory>
 using namespace std;
+
+void play_infinity_tic_tac_toe() {
+    auto ui = std::make_shared<InfinityXOConsoleUI>();
+    auto board = std::make_shared<InfinityXOBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 void play_word_tic_tac_toe() {
     auto ui = std::make_shared<WordXOConsoleUI>();
@@ -86,8 +96,9 @@ int main() {
             << "2. Memory Tic-Tac-Toe (3x3)\n"
             << "3. 5 x 5 Tic-Tac-Toe \n"
             << "4. Word Tic-Tac-Toe (3x3)\n"
-            <<"5. SUS \n"
             <<"6. Four-In-A Row\n"
+            << "5. SUS \n"
+            << "6. Infinity Tic-Tac-Toe (3x3)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -119,6 +130,11 @@ int main() {
         case 6 :
                 play_four_in_a_row();
                 break;
+            play_sus();
+            break;
+        case 6 :
+            play_infinity_tic_tac_toe();
+            break;
         default:
             std::cout << "Invalid choice. Try again.\n";
             break;
