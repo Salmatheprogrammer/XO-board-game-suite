@@ -1,17 +1,19 @@
+
 #include "Diamond_Tic-Tac-Toe.h"
 #include <algorithm>
 #include <iostream>
+#include <iomanip>
 #include <limits>
 #include <cstdlib>
 
 // ==================== Diamond Board ====================
 DiamondBoard::DiamondBoard()
-    : bgf::Board<char>(5, 5, BLANK) {
+    : bgf::Board<char>(7, 7, BLANK) {
 }
 // ==================== Diamond Shape ====================
 
 bool DiamondBoard::inside_diamond(int row, int col) const {
-    return abs(row - 2) + abs(col - 2) <= 2;
+    return abs(row - 3) + abs(col - 3) <= 3;
 }
 
 
@@ -68,46 +70,46 @@ void DiamondBoard::checkThreesOfX(
     const bgf::Player<char>& player
 ) const {
 
-    for (int i = 0; i < 5; i++) {
-        for (int j = 0; j < 5; j++) {
+    for (int i = 0; i < 7; i++) {
+        for (int j = 0; j < 7; j++) {
             threesOfX[i][j].clear();
         }
     }
 
-    for (int i = 0; i < 5; i++) {
-        for (int j = 0; j < 5; j++) {
+    for (int i = 0; i < 7; i++) {
+        for (int j = 0; j < 7; j++) {
             if (board[i][j] != 'X')
                 continue;
 
             // Horizontal
-            if (j + 2 < 5 &&inside_diamond(i, j) &&inside_diamond(i, j + 1) &&
-                inside_diamond(i, j + 2) &&board[i][j + 1] == 'X' &&board[i][j + 2] == 'X') {
+            if (j + 2 < 7 && inside_diamond(i, j) && inside_diamond(i, j + 1) &&
+                inside_diamond(i, j + 2) && board[i][j + 1] == 'X' && board[i][j + 2] == 'X') {
 
                 threesOfX[i][j].insert({1, Direction::Horizontal});
                 threesOfX[i][j + 1].insert({1, Direction::Horizontal});
                 threesOfX[i][j + 2].insert({1, Direction::Horizontal});
             }
             // Vertical
-            if (i + 2 < 5 && inside_diamond(i, j) &&inside_diamond(i + 1, j) &&
-                inside_diamond(i + 2, j) &&board[i + 1][j] == 'X' &&board[i + 2][j] == 'X') {
+            if (i + 2 < 7 && inside_diamond(i, j) && inside_diamond(i + 1, j) &&
+                inside_diamond(i + 2, j) && board[i + 1][j] == 'X' && board[i + 2][j] == 'X') {
 
                 threesOfX[i][j].insert({1, Direction::Vertical});
                 threesOfX[i + 1][j].insert({1, Direction::Vertical});
                 threesOfX[i + 2][j].insert({1, Direction::Vertical});
             }
             // Main Diagonal:
-            if (i + 2 < 5 && j + 2 < 5 &&
-                inside_diamond(i, j) &&inside_diamond(i + 1, j + 1) &&
-                inside_diamond(i + 2, j + 2) &&board[i + 1][j + 1] == 'X' &&board[i + 2][j + 2] == 'X') {
+            if (i + 2 < 7 && j + 2 < 7 &&
+                inside_diamond(i, j) && inside_diamond(i + 1, j + 1) &&
+                inside_diamond(i + 2, j + 2) && board[i + 1][j + 1] == 'X' && board[i + 2][j + 2] == 'X') {
 
                 threesOfX[i][j].insert({1, Direction::MainDiagonal});
                 threesOfX[i + 1][j + 1].insert({1, Direction::MainDiagonal});
                 threesOfX[i + 2][j + 2].insert({1, Direction::MainDiagonal});
             }
             // Anti Diagonal:
-            if (i + 2 < 5 && j - 2 >= 0 &&
-                inside_diamond(i, j) &&inside_diamond(i + 1, j - 1) &&
-                inside_diamond(i + 2, j - 2) &&board[i + 1][j - 1] == 'X' &&board[i + 2][j - 2] == 'X') {
+            if (i + 2 < 7 && j - 2 >= 0 &&
+                inside_diamond(i, j) && inside_diamond(i + 1, j - 1) &&
+                inside_diamond(i + 2, j - 2) && board[i + 1][j - 1] == 'X' && board[i + 2][j - 2] == 'X') {
 
                 threesOfX[i][j].insert({1, Direction::AntiDiagonal});
                 threesOfX[i + 1][j - 1].insert({1, Direction::AntiDiagonal});
@@ -123,22 +125,22 @@ void DiamondBoard::checkFoursOfX(
     const bgf::Player<char>& player
 ) const {
 
-    for (int i = 0; i < 5; i++) {
-        for (int j = 0; j < 5; j++) {
+    for (int i = 0; i < 7; i++) {
+        for (int j = 0; j < 7; j++) {
             foursOfX[i][j].clear();
         }
     }
 
-    for (int i = 0; i < 5; i++) {
-        for (int j = 0; j < 5; j++) {
+    for (int i = 0; i < 7; i++) {
+        for (int j = 0; j < 7; j++) {
 
             if (board[i][j] != 'X')
                 continue;
 
             // Horizontal
-            if (j + 3 < 5 &&inside_diamond(i, j) &&inside_diamond(i, j + 1) &&
-                inside_diamond(i, j + 2) &&inside_diamond(i, j + 3) &&
-                board[i][j + 1] == 'X' &&board[i][j + 2] == 'X' &&board[i][j + 3] == 'X') {
+            if (j + 3 < 7 && inside_diamond(i, j) && inside_diamond(i, j + 1) &&
+                inside_diamond(i, j + 2) && inside_diamond(i, j + 3) &&
+                board[i][j + 1] == 'X' && board[i][j + 2] == 'X' && board[i][j + 3] == 'X') {
 
                 foursOfX[i][j].insert({1, Direction::Horizontal});
                 foursOfX[i][j + 1].insert({1, Direction::Horizontal});
@@ -146,10 +148,10 @@ void DiamondBoard::checkFoursOfX(
                 foursOfX[i][j + 3].insert({1, Direction::Horizontal});
             }
             // Vertical
-            if (i + 3 < 5 &&
-                inside_diamond(i, j) &&inside_diamond(i + 1, j) &&
-                inside_diamond(i + 2, j) &&inside_diamond(i + 3, j) &&
-                board[i + 1][j] == 'X' &&board[i + 2][j] == 'X' &&board[i + 3][j] == 'X') {
+            if (i + 3 < 7 &&
+                inside_diamond(i, j) && inside_diamond(i + 1, j) &&
+                inside_diamond(i + 2, j) && inside_diamond(i + 3, j) &&
+                board[i + 1][j] == 'X' && board[i + 2][j] == 'X' && board[i + 3][j] == 'X') {
 
                 foursOfX[i][j].insert({1, Direction::Vertical});
                 foursOfX[i + 1][j].insert({1, Direction::Vertical});
@@ -157,10 +159,10 @@ void DiamondBoard::checkFoursOfX(
                 foursOfX[i + 3][j].insert({1, Direction::Vertical});
             }
             // Main Diagonal
-            if (i + 3 < 5 && j + 3 < 5 &&
-                inside_diamond(i, j) &&inside_diamond(i + 1, j + 1) &&
-                inside_diamond(i + 2, j + 2) &&inside_diamond(i + 3, j + 3) &&
-                board[i + 1][j + 1] == 'X' &&board[i + 2][j + 2] == 'X' &&board[i + 3][j + 3] == 'X') {
+            if (i + 3 < 7 && j + 3 < 7 &&
+                inside_diamond(i, j) && inside_diamond(i + 1, j + 1) &&
+                inside_diamond(i + 2, j + 2) && inside_diamond(i + 3, j + 3) &&
+                board[i + 1][j + 1] == 'X' && board[i + 2][j + 2] == 'X' && board[i + 3][j + 3] == 'X') {
 
                 foursOfX[i][j].insert({1, Direction::MainDiagonal});
                 foursOfX[i + 1][j + 1].insert({1, Direction::MainDiagonal});
@@ -168,10 +170,10 @@ void DiamondBoard::checkFoursOfX(
                 foursOfX[i + 3][j + 3].insert({1, Direction::MainDiagonal});
             }
             // Anti Diagonal
-            if (i + 3 < 5 && j - 3 >= 0 &&
-                inside_diamond(i, j) &&inside_diamond(i + 1, j - 1) &&
-                inside_diamond(i + 2, j - 2) &&inside_diamond(i + 3, j - 3) &&
-                board[i + 1][j - 1] == 'X' &&board[i + 2][j - 2] == 'X' &&board[i + 3][j - 3] == 'X') {
+            if (i + 3 < 7 && j - 3 >= 0 &&
+                inside_diamond(i, j) && inside_diamond(i + 1, j - 1) &&
+                inside_diamond(i + 2, j - 2) && inside_diamond(i + 3, j - 3) &&
+                board[i + 1][j - 1] == 'X' && board[i + 2][j - 2] == 'X' && board[i + 3][j - 3] == 'X') {
 
                 foursOfX[i][j].insert({1, Direction::AntiDiagonal});
                 foursOfX[i + 1][j - 1].insert({1, Direction::AntiDiagonal});
@@ -181,26 +183,28 @@ void DiamondBoard::checkFoursOfX(
         }
     }
 }
+
+
 //check line of three Os
 void DiamondBoard::checkThreesOfO(
     const bgf::Player<char>& player
 ) const {
 
-    for (int i = 0; i < 5; i++) {
-        for (int j = 0; j < 5; j++) {
+    for (int i = 0; i < 7; i++) {
+        for (int j = 0; j < 7; j++) {
             threesOfO[i][j].clear();
         }
     }
 
-    for (int i = 0; i < 5; i++) {
-        for (int j = 0; j < 5; j++) {
+    for (int i = 0; i < 7; i++) {
+        for (int j = 0; j < 7; j++) {
 
             if (board[i][j] != 'O')
                 continue;
 
             // Horizontal
-            if (j + 2 < 5 &&inside_diamond(i, j) && inside_diamond(i, j + 1) &&
-                inside_diamond(i, j + 2) &&board[i][j + 1] == 'O' &&board[i][j + 2] == 'O') {
+            if (j + 2 < 7 && inside_diamond(i, j) && inside_diamond(i, j + 1) &&
+                inside_diamond(i, j + 2) && board[i][j + 1] == 'O' && board[i][j + 2] == 'O') {
                 threesOfO[i][j].insert({1, Direction::Horizontal});
                 threesOfO[i][j + 1].insert({1, Direction::Horizontal});
                 threesOfO[i][j + 2].insert({1, Direction::Horizontal});
@@ -208,15 +212,15 @@ void DiamondBoard::checkThreesOfO(
 
 
             // Vertical
-            if (i + 2 < 5 &&inside_diamond(i, j) && inside_diamond(i + 1, j)
-                &&inside_diamond(i + 2, j)&& board[i + 1][j] == 'O' && board[i + 2][j] == 'O') {
+            if (i + 2 < 7 && inside_diamond(i, j) && inside_diamond(i + 1, j)
+                && inside_diamond(i + 2, j) && board[i + 1][j] == 'O' && board[i + 2][j] == 'O') {
                 threesOfO[i][j].insert({1, Direction::Vertical});
                 threesOfO[i + 1][j].insert({1, Direction::Vertical});
                 threesOfO[i + 2][j].insert({1, Direction::Vertical});
             }
             // Main Diagonal
-            if (i + 2 < 5 && j + 2 < 5 &&inside_diamond(i, j) &&
-                inside_diamond(i + 1, j + 1) &&inside_diamond(i + 2, j + 2) &&
+            if (i + 2 < 7 && j + 2 < 7 && inside_diamond(i, j) &&
+                inside_diamond(i + 1, j + 1) && inside_diamond(i + 2, j + 2) &&
                 board[i + 1][j + 1] == 'O' && board[i + 2][j + 2] == 'O') {
 
                 threesOfO[i][j].insert({1, Direction::MainDiagonal});
@@ -226,43 +230,45 @@ void DiamondBoard::checkThreesOfO(
 
 
             // Anti Diagonal
-            if (i + 2 < 5 && j - 2 >= 0 &&inside_diamond(i, j) &&
-                inside_diamond(i+ 1, j- 1) &&inside_diamond(i +2, j -2) &&
-                board[i + 1][j - 1] == 'O' &&board[i + 2][j - 2] == 'O') {
+            if (i + 2 < 7 && j - 2 >= 0 && inside_diamond(i, j) &&
+                inside_diamond(i + 1, j - 1) && inside_diamond(i + 2, j - 2) &&
+                board[i + 1][j - 1] == 'O' && board[i + 2][j - 2] == 'O') {
                 threesOfO[i][j].insert({1, Direction::AntiDiagonal});
-                threesOfO[i+1][j-1].insert({1, Direction::AntiDiagonal});
-                threesOfO[i+2][j-2].insert({1, Direction::AntiDiagonal});
+                threesOfO[i + 1][j - 1].insert({1, Direction::AntiDiagonal});
+                threesOfO[i + 2][j - 2].insert({1, Direction::AntiDiagonal});
             }
         }
     }
 }
+
+
 //check four Os
 void DiamondBoard::checkFoursOfO(
     const bgf::Player<char>& player
 ) const {
 
-    for (int i = 0; i < 5; i++) {
-        for (int j = 0; j < 5; j++) {
+    for (int i = 0; i < 7; i++) {
+        for (int j = 0; j < 7; j++) {
             foursOfO[i][j].clear();
         }
     }
-    for (int i = 0; i < 5; i++) {
-        for (int j = 0; j < 5; j++) {
+    for (int i = 0; i < 7; i++) {
+        for (int j = 0; j < 7; j++) {
 
             if (board[i][j] != 'O')
                 continue;
 
             // Horizontal
-            if (j + 3 < 5 &&inside_diamond(i, j) &&inside_diamond(i, j + 1) &&
-                inside_diamond(i, j + 2) &&inside_diamond(i, j + 3) &&
-                board[i][j + 1] == 'O' &&board[i][j + 2] == 'O' &&board[i][j + 3] == 'O') {
+            if (j + 3 < 7 && inside_diamond(i, j) && inside_diamond(i, j + 1) &&
+                inside_diamond(i, j + 2) && inside_diamond(i, j + 3) &&
+                board[i][j + 1] == 'O' && board[i][j + 2] == 'O' && board[i][j + 3] == 'O') {
                 foursOfO[i][j].insert({1, Direction::Horizontal});
                 foursOfO[i][j + 1].insert({1, Direction::Horizontal});
                 foursOfO[i][j + 2].insert({1, Direction::Horizontal});
                 foursOfO[i][j + 3].insert({1, Direction::Horizontal});
             }
             //Vertical
-            if (i + 3 < 5 &&
+            if (i + 3 < 7 &&
                 inside_diamond(i, j) &&
                 inside_diamond(i + 1, j) &&
                 inside_diamond(i + 2, j) &&
@@ -276,7 +282,7 @@ void DiamondBoard::checkFoursOfO(
                 foursOfO[i + 3][j].insert({1, Direction::Vertical});
             }
             // Main Diagonal
-            if (i + 3 < 5 && j + 3 < 5 &&
+            if (i + 3 < 7 && j + 3 < 7 &&
                 inside_diamond(i, j) &&
                 inside_diamond(i + 1, j + 1) &&
                 inside_diamond(i + 2, j + 2) &&
@@ -290,7 +296,7 @@ void DiamondBoard::checkFoursOfO(
                 foursOfO[i + 3][j + 3].insert({1, Direction::MainDiagonal});
             }
             // Anti Diagonal
-            if (i + 3 < 5 && j - 3 >= 0 &&
+            if (i + 3 < 7 && j - 3 >= 0 &&
                 inside_diamond(i, j) &&
                 inside_diamond(i + 1, j - 1) &&
                 inside_diamond(i + 2, j - 2) &&
@@ -307,20 +313,21 @@ void DiamondBoard::checkFoursOfO(
     }
 }
 
+
 // ==================== Is Win ====================
 bool DiamondBoard::is_win(
     const bgf::Player<char>& player
 ) const {
-    int sum[5][5] = {};
+    int sum[7][7] = {};
     char symbol = player.get_symbol();
 
     if (symbol == 'X') {
         checkThreesOfX(player);
         checkFoursOfX(player);
 
-        for (int i = 0; i < 5; i++) {
-            for (int j = 0; j < 5; j++) {
-                for (auto pthree = threesOfX[i][j].begin();pthree != threesOfX[i][j].end(); pthree++) {
+        for (int i = 0; i < 7; i++) {
+            for (int j = 0; j < 7; j++) {
+                for (auto pthree = threesOfX[i][j].begin(); pthree != threesOfX[i][j].end(); pthree++) {
                     for (auto four = foursOfX[i][j].begin(); four != foursOfX[i][j].end(); four++) {
                         if (pthree->second != four->second) {
                             sum[i][j] = 2;
@@ -335,9 +342,9 @@ bool DiamondBoard::is_win(
         checkThreesOfO(player);
         checkFoursOfO(player);
 
-        for (int i = 0; i < 5; i++) {
-            for (int j = 0; j < 5; j++) {
-                for (auto pthree = threesOfO[i][j].begin(); pthree != threesOfO[i][j].end();pthree++) {
+        for (int i = 0; i < 7; i++) {
+            for (int j = 0; j < 7; j++) {
+                for (auto pthree = threesOfO[i][j].begin(); pthree != threesOfO[i][j].end(); pthree++) {
                     for (auto four = foursOfO[i][j].begin(); four != foursOfO[i][j].end(); four++) {
                         if (pthree->second != four->second) {
                             sum[i][j] = 2;
@@ -349,8 +356,8 @@ bool DiamondBoard::is_win(
     }
 
     // If a cell has sum> 1, this symbol wins.
-    for (int i = 0; i < 5; i++) {
-        for (int j = 0; j < 5; j++) {
+    for (int i = 0; i < 7; i++) {
+        for (int j = 0; j < 7; j++) {
             if (sum[i][j] > 1) {
                 return true;
             }
@@ -365,7 +372,7 @@ bool DiamondBoard::is_draw(
     const bgf::Player<char>& player
 ) const {
 
-    return n_moves == 13 && !is_win(player);
+    return n_moves == 25 && !is_win(player);
 }
 
 
@@ -379,11 +386,11 @@ vector<bgf::Move<char>> DiamondBoard::get_valid_moves(
     char symbol
 ) const {
     vector<bgf::Move<char>> moves;
-    moves.reserve(13 - n_moves);
-    for (int i = 0; i < 5; i++) {
-        for (int j = 0; j < 5; j++) {
+    moves.reserve(25 - n_moves);
+    for (int i = 0; i < 7; i++) {
+        for (int j = 0; j < 7; j++) {
 
-            if (inside_diamond(i, j) &&board[i][j] == BLANK) {
+            if (inside_diamond(i, j) && board[i][j] == BLANK) {
                 moves.emplace_back(i, j, symbol);
             }
         }
@@ -432,6 +439,7 @@ bool DiamondSimplePlayer::wins_with(
     return win;
 }
 
+
 // ==================== Choose Move ====================
 
 optional<bgf::Move<char>>
@@ -475,66 +483,77 @@ DiamondSimplePlayer::choose_move() {
         }
     }
 
-    // Step 3: take the center if it is free.
-    for (const auto& move : candidates) {
+    // Step 3: choose a move closest to the center.
+    int best_distance = 100;
+    vector<bgf::Move<char>> best_moves;
 
-        if (move.get_x() == 2 && move.get_y() == 2)
-            return move;
+    for (const auto& move : candidates) {
+        int distance = abs(move.get_x() - 3) + abs(move.get_y() - 3);
+
+        if (distance < best_distance) {
+            best_distance = distance;
+            best_moves.clear();
+            best_moves.push_back(move);
+        }
+        else if (distance == best_distance) {
+            best_moves.push_back(move);
+        }
     }
 
-    // Step 4: otherwise pick a random valid move.
-    return candidates[rand() % candidates.size()];
+    return best_moves[rand() % best_moves.size()];
 }
 
 
 // ==================== XOConsoleUI ====================
 DiamondConsoleUI::DiamondConsoleUI()
-    : bgf::ConsoleUI<char>(5) {
-           }
-           array<shared_ptr<bgf::Player<char>>, 2>
-           DiamondConsoleUI::setup_players() {
+    : bgf::ConsoleUI<char>(7) {
+          }
+          array<shared_ptr<bgf::Player<char>>, 2>
+          DiamondConsoleUI::setup_players() {
 
-               auto create_player =[this](const string& label, char symbol)-> shared_ptr<bgf::Player<char>> {
-                       string name = prompt_player_name(label);
-                       bgf::PlayerType type =prompt_player_type(label);
+              auto create_player =[this](const string& label, char symbol)-> shared_ptr<bgf::Player<char>> {
+                      string name = prompt_player_name(label);
+                      bgf::PlayerType type =prompt_player_type(label);
 
-                       switch (type) {
-                           case bgf::PlayerType::RANDOM:
-                               return make_shared<bgf::RandomPlayer<char>>(name, symbol);
+                      switch (type) {
+                          case bgf::PlayerType::RANDOM:
+                              return make_shared<bgf::RandomPlayer<char>>(name, symbol);
 
-                           case bgf::PlayerType::AI:
-                               return make_shared<DiamondSimplePlayer>(name, symbol);
+                          case bgf::PlayerType::AI:
+                              return make_shared<DiamondSimplePlayer>(name, symbol);
 
-                           case bgf::PlayerType::HUMAN:
-                           default:
-                               return make_shared<bgf::Player<char>>(name,symbol,bgf::PlayerType::HUMAN);
-                       }
-               };
-               return {create_player("Player X", 'X'),create_player("Player O", 'O')};
-           }
+                          case bgf::PlayerType::HUMAN:
+                          default:
+                              return make_shared<bgf::Player<char>>(name,symbol,bgf::PlayerType::HUMAN);
+                      }
+              };
+              return {create_player("Player X", 'X'),create_player("Player O", 'O')};
+          }
+
 
 // ==================== Human Move ====================
 
-           optional<bgf::Move<char>>
-           DiamondConsoleUI::get_human_move(
-               const bgf::Player<char>& player) {
-               int x, y;
+          optional<bgf::Move<char>>
+          DiamondConsoleUI::get_human_move(
+              const bgf::Player<char>& player) {
+              int x, y;
 
-               cout << "\n"
-                    << player.get_name()
-                    << " (" << player.get_symbol()
-                    << "), enter x and y (0 to 4): ";
+              cout << "\n"
+                   << player.get_name()
+                   << " (" << player.get_symbol()
+                   << "), enter x and y (0 to 6): ";
 
-               while (
-                   !(cin >> x >> y) ||x < 0 || x > 4 ||y < 0 || y > 4 ||! (abs(x - 2) + abs(y - 2) <= 2)) {
-                   cin.clear();
-                   cin.ignore(
-                       numeric_limits<streamsize>::max(),'\n');
-                   cout << "Invalid position. Enter coordinates "
-                        << "inside the diamond (0 to 4): ";
-               }
-               return bgf::Move<char>(x,y,player.get_symbol());
-           }
+              while (
+                  !(cin >> x >> y) || x < 0 || x > 6 || y < 0 || y > 6 || !(abs(x - 3) + abs(y - 3) <= 3)) {
+                  cin.clear();
+                  cin.ignore(
+                      numeric_limits<streamsize>::max(), '\n');
+                  cout << "Invalid position. Enter coordinates "
+                       << "inside the diamond (0 to 6): ";
+              }
+              return bgf::Move<char>(x,y,player.get_symbol());
+          }
+
 
 // Displaying the diamond shape board grid
 void DiamondConsoleUI::display_board_matrix(
@@ -547,7 +566,7 @@ const vector<vector<char>>& matrix
     int cols = static_cast<int>(matrix[0].size());
 
     auto inside = [](int r, int c) {
-        return abs(r - 2) + abs(c - 2) <= 2;
+        return abs(r - 3) + abs(c - 3) <= 3;
     };
 
     auto print_line = [&](int row_above, int row_below) {
